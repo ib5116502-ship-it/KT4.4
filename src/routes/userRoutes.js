@@ -1,0 +1,14 @@
+import { Router } from "express";
+import UserController from "../controllers/UserController.js";
+import auth from "../middleware/auth.js";
+
+const router = Router()
+
+router.post("/auth/register", UserController.register)
+router.post("/auth/login", UserController.login)
+
+router.get("/profile", auth.authUser, UserController.getMe)
+router.patch("/profile", auth.authUser, UserController.changeMe)
+router.delete("/profile", auth.authUser, UserController.deleteMe)
+
+export default router
